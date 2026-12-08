@@ -19,6 +19,7 @@ LINE = (
 def main() -> None:
     assert 1 <= len(LINE) <= 180, f"line is {len(LINE)} chars, must be 1-180"
     assert LINE.strip() == LINE and LINE.strip(), "line must be non-blank"
+    assert LINE.count(".") == 1 and LINE.endswith("."), "line must be one sentence"
     out_dir = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as f:
